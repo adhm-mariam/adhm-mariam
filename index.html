@@ -34,6 +34,8 @@ body{color:var(--ink);font-family:var(--serif);overflow-x:hidden;background:radi
 .flap i{display:block;width:100%;height:100%;background:linear-gradient(#fffbee,#ecdcaf);clip-path:polygon(0 0,100% 0,50% 100%)}
 .sealL{z-index:6}
 .seal{position:absolute;left:50%;top:58%;width:calc(var(--w)*.17);height:calc(var(--w)*.17);margin:calc(var(--w)*-.085) 0 0 calc(var(--w)*-.085);border-radius:50%;display:grid;place-items:center;font-family:var(--script);font-weight:700;font-size:calc(var(--w)*.058);color:#4d3708;background:radial-gradient(circle at 35% 30%,#fff4bd,#dcb55a 45%,#8f6c1e);box-shadow:0 6px 14px #5a3f0a66,inset 0 0 0 2px #ffffff55}
+.seal svg,.sp-seal svg{width:62%;height:62%;display:block;fill:currentColor}
+.env-date{position:absolute;left:0;right:0;bottom:11%;text-align:center;font-family:var(--kufi);font-size:calc(var(--w)*.042);letter-spacing:.04em;color:var(--gold-lo);opacity:.9}
 .card{position:absolute;z-index:2;left:50%;top:50%;width:calc(var(--w)*.9);height:calc(var(--w)*1.2);margin:calc(var(--w)*-.6) 0 0 calc(var(--w)*-.45);font-size:calc(var(--w)/20);background:linear-gradient(170deg,#ffffff,#fffaec);border:1px solid var(--gold);border-radius:3px;box-shadow:0 24px 50px #8a6a2240;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2em 1.4em;will-change:transform;pointer-events:none}
 .card::before{content:"";position:absolute;inset:.7em;border:1px solid #b8902f88}
 .card::after{content:"";position:absolute;inset:1.05em;border:1px solid #b8902f33}
@@ -81,7 +83,7 @@ body.lock{overflow:hidden;height:100%}
 <audio id="song" src="song.mp3" loop preload="auto"></audio>
 <button id="mbtn" aria-label="الموسيقى">🔇</button>
 <div class="splash" id="splash"><div>
-  <div class="sp-seal">أ م</div>
+  <div class="sp-seal"><svg viewBox="0 0 100 160" aria-label="أ م"><path d="M47 16c-5 0-9 3-10 7 3-1 6-1 8 1-4 3-9 5-15 6 4 2 10 2 16 0 4-2 8-6 9-10-2-3-5-4-8-4z"/><path d="M43 34c-4 10-3 21 5 32 9 12 20 22 22 36 1 9-3 18-8 25 4-10 4-20-2-30-6-10-16-19-21-31-3-8-2-18 4-32z"/><path d="M68 28c-3 2-8 2-12 0 1 5 1 9-2 13-5 6-12 11-18 18-8 9-11 20-7 32 4 11 14 20 22 30 6 8 8 17 5 27 5-9 7-19 3-29-4-11-14-20-21-30-6-9-6-18 0-26 6-7 16-12 23-18 5-4 8-10 7-17z"/></svg></div>
   <div class="sp-names gold">أدهم ومريم</div>
   <p class="sp-t">إنتو معزومين على خطوبتنا</p>
   <button id="go">💌 افتح الدعوة</button>
@@ -96,9 +98,9 @@ body.lock{overflow:hidden;height:100%}
     <div class="line"></div>
     <p class="mini">يسعدنا نعزمكم<br>على حفل خطوبتنا</p>
   </div>
-  <div class="L front" id="front"><i></i></div>
+  <div class="L front" id="front"><i></i><span class="env-date">٢٤ ديسمبر ٢٠٢٦</span></div>
   <div class="L flapL" id="flapL"><div class="flap" id="flap"><i></i></div></div>
-  <div class="L sealL" id="sealL"><div class="seal" id="seal">أ م</div></div>
+  <div class="L sealL" id="sealL"><div class="seal" id="seal"><svg viewBox="0 0 100 160" aria-label="أ م"><path d="M47 16c-5 0-9 3-10 7 3-1 6-1 8 1-4 3-9 5-15 6 4 2 10 2 16 0 4-2 8-6 9-10-2-3-5-4-8-4z"/><path d="M43 34c-4 10-3 21 5 32 9 12 20 22 22 36 1 9-3 18-8 25 4-10 4-20-2-30-6-10-16-19-21-31-3-8-2-18 4-32z"/><path d="M68 28c-3 2-8 2-12 0 1 5 1 9-2 13-5 6-12 11-18 18-8 9-11 20-7 32 4 11 14 20 22 30 6 8 8 17 5 27 5-9 7-19 3-29-4-11-14-20-21-30-6-9-6-18 0-26 6-7 16-12 23-18 5-4 8-10 7-17z"/></svg></div></div>
 </div></div>
 
 <main>
@@ -116,7 +118,7 @@ body.lock{overflow:hidden;height:100%}
     <div class="cell"><b id="m">٠٠</b><span>دقيقة</span></div>
     <div class="cell"><b id="s">٠٠</b><span>ثانية</span></div>
   </div>
-  <p class="lead" id="msg" style="margin-top:24px">مستنيينكم بكل شوق</p>
+  <p class="lead" id="msg" style="margin-top:24px">مستنيينكم</p>
 </div></section>
 
 <section><div class="sc frame">
@@ -138,12 +140,19 @@ body.lock{overflow:hidden;height:100%}
       env=[$('back'),$('front'),$('flapL'),$('sealL')],secs=[].slice.call(document.querySelectorAll('.sc')),mx=0,my=0;
   addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 
-  /* gold dust */
+  /* falling flowers */
   var cv=$('dust'),cx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),W,H,D=[];
   function rs(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr}rs();addEventListener('resize',rs);
-  for(var i=0;i<(innerWidth<700?28:55);i++)D.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.8,v:Math.random()*.0004+.00015,a:Math.random()*6.28});
-  function dust(){cx.clearRect(0,0,W,H);D.forEach(function(p){p.y-=p.v;p.a+=.015;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
-    cx.beginPath();cx.fillStyle='rgba(205,160,60,'+(.25+.4*Math.abs(Math.sin(p.a)))+')';cx.arc((p.x+Math.sin(p.a)*.008)*W,p.y*H,p.r*dpr,0,6.28);cx.fill()})}
+  for(var i=0;i<(innerWidth<700?22:40);i++)D.push({x:Math.random(),y:Math.random(),r:(Math.random()*5+5)*dpr,v:Math.random()*.00055+.00025,a:Math.random()*6.28,rot:Math.random()*6.28,rv:(Math.random()-.5)*.018,t:i%2});
+  function dust(){cx.clearRect(0,0,W,H);D.forEach(function(p){
+    p.y+=p.v;p.a+=.015;p.rot+=p.rv;
+    if(p.y>1.04){p.y=-.04;p.x=Math.random()}
+    var px=(p.x+Math.sin(p.a)*.018)*W,py=p.y*H,r=p.r;
+    cx.save();cx.translate(px,py);cx.rotate(p.rot);
+    cx.fillStyle=p.t?'rgba(212,175,76,0.28)':'rgba(232,190,172,0.38)';
+    for(var k=0;k<5;k++){cx.rotate(1.2566);cx.beginPath();cx.ellipse(0,r*.55,r*.32,r*.55,0,0,6.28);cx.fill()}
+    cx.beginPath();cx.fillStyle='rgba(184,144,47,0.45)';cx.arc(0,0,r*.22,0,6.28);cx.fill();
+    cx.restore()})}
 
   var t0=performance.now();
   function frame(now){
